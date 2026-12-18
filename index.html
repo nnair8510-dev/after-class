@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Press Play</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e32636;--red2:#bd1427;--ink:#171719;--muted:#777780;--line:#ececef;--paper:#fff;--soft:#fff4f4}
+*{box-sizing:border-box}body{margin:0;background:#fafafa;color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+header{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.8px}.brand span{color:var(--red)}
+.actions{display:flex;gap:10px}.btn{border:0;border-radius:10px;padding:11px 16px;font:700 13px "DM Sans";cursor:pointer}.btn-red{background:var(--red);color:#fff}.btn-light{background:#f2f2f4;color:#222}
+main{max-width:1180px;margin:auto;padding:35px 22px 80px}
+.hero{background:var(--ink);color:white;border-radius:22px;padding:45px clamp(24px,5vw,58px);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:42px solid rgba(227,38,54,.7);border-radius:50%;right:-60px;top:-95px}
+.eyebrow{color:#ff9aa3;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(48px,8vw,82px);line-height:1;margin:13px 0 14px;letter-spacing:-4px}.hero h1 em{font-family:Pacifico,cursive;color:#ff5a68;font-weight:400;letter-spacing:0}
+.hero p{color:#d3d3d8;max-width:430px;line-height:1.6;margin:0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:36px 0 17px}.section-head h2{margin:0;font-size:24px;letter-spacing:-.8px}.count{font-size:12px;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}.search{flex:1;min-width:210px;border:1px solid var(--line);border-radius:10px;padding:13px 15px;font:500 14px "DM Sans";outline:none;background:#fff}.search:focus{border-color:var(--red)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font:600 12px "DM Sans";cursor:pointer}.filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.game{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.18s}.game:hover{transform:translateY(-3px);box-shadow:0 9px 25px #16161a0d}
+.art{height:116px;display:flex;align-items:center;justify-content:center;padding:15px;text-align:center;color:white;font-size:19px;font-weight:800;letter-spacing:-.6px;background:linear-gradient(135deg,#292932,#e32636);position:relative;overflow:hidden}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.art .art-label{position:relative;z-index:1;padding:5px 9px;border-radius:7px;background:#0009;text-shadow:0 1px 3px #000}
+.game:nth-child(4n+2) .art{background:linear-gradient(135deg,#333,#555b9a)}.game:nth-child(4n+3) .art{background:linear-gradient(135deg,#9e1830,#f27b4b)}.game:nth-child(4n+4) .art{background:linear-gradient(135deg,#25252b,#258a83)}
+.game-info{padding:12px 13px}.game-name{font-weight:700;font-size:14px}.game-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.tag{font-size:10px;color:var(--muted);background:#f4f4f5;border-radius:20px;padding:5px 8px}.play{background:var(--red);color:#fff;border:0;border-radius:7px;padding:7px 10px;font:700 11px "DM Sans";cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:#888;font-size:12px}
+.side-shortcuts{position:fixed;right:0;top:40%;z-index:7;display:flex;flex-direction:column;gap:8px}.side-shortcuts a{display:block;text-decoration:none;text-align:center;color:white;background:var(--red);border-radius:11px 0 0 11px;padding:13px 12px;font:800 12px "DM Sans";letter-spacing:.3px;box-shadow:0 5px 18px #0002}.side-shortcuts a:last-child{background:var(--ink)}.side-shortcuts a:hover{padding-right:18px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:20px}.overlay.show{display:flex}.modal{background:white;border-radius:17px;padding:25px;width:min(390px,100%);box-shadow:0 20px 60px #0003}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.modal input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin:7px 0;font:14px "DM Sans"}.modal-actions{display:flex;gap:9px;margin-top:12px}.modal-actions button{flex:1}.notice{font-size:11px!important;background:#fff6e9;padding:10px;border-radius:8px;color:#76521e!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:35px 24px}h1{letter-spacing:-2px}.section-head{align-items:start;flex-direction:column}}@media(max-width:390px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">PRESS <span>PLAY.</span></div><div class="actions"><button class="btn btn-light" onclick="openAuth('signin')">Sign in</button><button class="btn btn-red" onclick="openAuth('create')">Create account</button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">Your game break starts here</div><h1>Ready.<br><em>Set. Play.</em></h1><p>Pick a game, jump in, and have fun. Browse the games without creating an account.</p></section>
+<div class="section-head"><h2>Find a game</h2><div class="count" id="count">100 games</div></div>
+<div class="tools"><input id="search" class="search" placeholder="Search games..." oninput="render()"></div>
+<div class="filters" id="filters"></div><div class="grid" id="games"></div>
+</main>
+<nav class="side-shortcuts" aria-label="Schoolwork shortcuts"><a href="https://classroom.google.com/" target="_blank" rel="noopener">CLASSROOM ↗</a><a href="https://www.ixl.com/" target="_blank" rel="noopener">IXL ↗</a></nav>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeAuth()"><div class="modal"><h2 id="modalTitle">Sign in</h2><p id="modalDesc">Use the account saved in this browser.</p><input id="username" placeholder="Username" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><div class="modal-actions"><button class="btn btn-light" onclick="closeAuth()">Cancel</button><button class="btn btn-red" id="authSubmit" onclick="submitAuth()">Sign in</button></div><p id="message" aria-live="polite"></p><p class="notice">Demo accounts are saved only in this browser on this device. Don't use a real or reused password. Shared accounts require a hosted sign-in service.</p></div></div>
+<footer>PRESS PLAY · Find something fun to play.</footer>
+<script>
+const data = [
+["Subway Surfers","Arcade"],["Temple Run 2","Arcade"],["Crossy Road","Arcade"],["Geometry Dash","Arcade"],["Slope","Arcade"],["Stack","Arcade"],["Color Switch","Arcade"],["Helix Jump","Arcade"],["Flappy Bird","Arcade"],["Doodle Jump","Arcade"],["Fruit Ninja","Arcade"],["Pac-Man","Arcade"],["Agar.io","Arcade"],["Paper.io 2","Arcade"],["Hole.io","Arcade"],
+["Moto X3M","Racing"],["Drift Hunters","Racing"],["Madalin Stunt Cars 2","Racing"],["Traffic Rider","Racing"],["Drift Boss","Racing"],["Moto X3M Pool Party","Racing"],["Moto X3M Spooky Land","Racing"],["Car Simulator","Racing"],["Highway Racer","Racing"],["Racing Limits","Racing"],["City Car Driving","Racing"],["Monster Truck Racing","Racing"],["Kart Racing","Racing"],["Super Star Car","Racing"],["Drive Mad","Racing"],
+["2048","Puzzle"],["Sudoku","Puzzle"],["Mahjong","Puzzle"],["Cut the Rope","Puzzle"],["Unblock Me","Puzzle"],["Bubble Shooter","Puzzle"],["Block Blast","Puzzle"],["Word Search","Puzzle"],["Daily Crossword","Puzzle"],["Merge Fruit","Puzzle"],["Water Sort Puzzle","Puzzle"],["Color Fill","Puzzle"],["Jigsaw Puzzle","Puzzle"],["Minesweeper","Puzzle"],["Tetris","Puzzle"],
+["Minecraft Classic","Adventure"],["Fireboy and Watergirl","Adventure"],["Fireboy and Watergirl 2","Adventure"],["Fireboy and Watergirl 3","Adventure"],["Fireboy and Watergirl 4","Adventure"],["Vex 3","Adventure"],["Vex 4","Adventure"],["Vex 5","Adventure"],["Vex 6","Adventure"],["Vex 7","Adventure"],["Fancy Pants Adventure","Adventure"],["Wheely","Adventure"],["Wheely 2","Adventure"],["Wheely 3","Adventure"],["Bob the Robber","Adventure"],
+["Basketball Stars","Sports"],["Basketball Legends","Sports"],["Soccer Skills World Cup","Sports"],["Football Legends","Sports"],["Penalty Shooters 2","Sports"],["Head Soccer","Sports"],["3D Bowling","Sports"],["Table Tennis World Tour","Sports"],["8 Ball Pool","Sports"],["Mini Golf Club","Sports"],["Tennis Masters","Sports"],["Volley Random","Sports"],["Basketball School","Sports"],["Baseball Pro","Sports"],["Archery World Tour","Sports"],
+["Stickman Hook","Action"],["Ragdoll Archers","Action"],["Rooftop Snipers","Action"],["Getaway Shootout","Action"],["Gun Mayhem","Action"],["Stick War","Action"],["Zombotron","Action"],["Time Shooter 2","Action"],["Red Ball 4","Action"],["Rodeo Stampede","Action"],["Superfighters","Action"],["Ninja Hands","Action"],["Duck Life","Action"],["Bad Ice Cream","Action"],["Bad Ice Cream 2","Action"],
+["Chess","Strategy"],["Checkers","Strategy"],["Bloons Tower Defense 5","Strategy"],["Plants vs. Zombies","Strategy"],["Kingdom Rush","Strategy"],["Age of War","Strategy"],["Little Alchemy 2","Strategy"],["Idle Mining Empire","Strategy"],["Cookie Clicker","Strategy"],["Papa's Pizzeria","Strategy"]
+];
+const categories=["All","Arcade","Racing","Puzzle","Adventure","Sports","Action","Strategy"];
+let active="All",authMode="signin";
+document.getElementById("filters").innerHTML=categories.map(c=>`<button class="filter ${c==="All"?"active":""}" onclick="setCategory('${c}',this)">${c}</button>`).join("");
+function setCategory(c,el){active=c;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));el.classList.add("active");render()}
+const thumbnails = {
+"Subway Surfers":"https://images.mobi.gg/uploads/2026/03/subway-surfers-city-screenshot-4.webp",
+"Slope":"https://slidedown.io/data/image/slope.png",
+"Moto X3M":"https://retrobowlfree.io/data/image/moto-x3m.jpg",
+"Minecraft Classic":"https://www.mobygames.com/images/shots/l/555563-minecraft-classic-browser-screenshot-ditto-generic-shot.jpg",
+"Basketball Stars":"https://cdn2.pog.com/cloudimage/343077/file/w380h285_retina_webp-8c2a0e8ce3ffae50038e4b3ca5d18dc3.webp"
+};
+function render(){
+  let q=document.getElementById("search").value.toLowerCase();
+  let list=data.filter(([n,c])=>(active==="All"||c===active)&&n.toLowerCase().includes(q));
+  document.getElementById("count").textContent=`${list.length} games`;
+  document.getElementById("games").innerHTML=list.length
+    ? list.map(([n,c])=>`<article class="game"><div class="art">${thumbnails[n]?`<img src="${thumbnails[n]}" alt="${n} gameplay screenshot" loading="lazy" onerror="this.remove()"><span class="art-label">${n}</span>`:`<span class="art-label">${n}</span>`}</div><div class="game-info"><div class="game-name">${n}</div><div class="game-bottom"><span class="tag">${c}</span><button class="play" onclick="findGame('${encodeURIComponent(n)}')">Find & play ↗</button></div></div></article>`).join("")
+    : `<div class="empty">No games found. Try another search.</div>`;
+}
+function findGame(n){window.open("https://www.google.com/search?q="+n+"+browser+game+play","_blank","noopener")}
+function openAuth(mode){authMode=mode;document.getElementById("modalTitle").textContent=mode==="create"?"Create account":"Sign in";document.getElementById("modalDesc").textContent=mode==="create"?"Create a demo account on this device.":"Use the account saved in this browser.";document.getElementById("authSubmit").textContent=mode==="create"?"Create account":"Sign in";document.getElementById("message").textContent="";document.getElementById("overlay").classList.add("show")}
+function closeAuth(){document.getElementById("overlay").classList.remove("show")}
+function submitAuth(){const u=document.getElementById("username").value.trim(),p=document.getElementById("password").value;const msg=document.getElementById("message");if(!u||!p){msg.textContent="Enter both a username and password.";msg.style.color="#c21f31";return}let accounts={};try{accounts=JSON.parse(localStorage.getItem("pressPlayDemoAccounts")||"{}")}catch(e){}if(authMode==="create"){if(accounts[u]){msg.textContent="That username already exists.";msg.style.color="#c21f31";return}accounts[u]=p;localStorage.setItem("pressPlayDemoAccounts",JSON.stringify(accounts));msg.textContent="Account created on this device. You can browse games now.";msg.style.color="#16834b"}else{if(accounts[u]===p){msg.textContent="Signed in successfully.";msg.style.color="#16834b"}else{msg.textContent="Username or password is incorrect on this device.";msg.style.color="#c21f31"}}}
+render();
+</script>
+</body></html>
